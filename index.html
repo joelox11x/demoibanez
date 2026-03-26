@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudio Ibáñez — Renders & Cursos de Arquitectura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME VARIABLES ===== */
+[data-theme="light"] {
+  --bg: #f8f6f1;
+  --bg2: #ffffff;
+  --bg3: #f0ede6;
+  --bg4: #e8e4dc;
+  --text: #1a1a16;
+  --text2: #3d3d35;
+  --text3: #6b6b5e;
+  --text4: #9a9a8e;
+  --gold: #b8861a;
+  --gold-light: #d4a030;
+  --gold-bg: #fdf3e0;
+  --border: rgba(184,134,26,0.2);
+  --border2: rgba(26,26,22,0.1);
+  --shadow: rgba(26,26,22,0.08);
+  --shadow-lg: rgba(26,26,22,0.15);
+  --nav-bg: rgba(248,246,241,0.92);
+  --card-bg: #ffffff;
+  --card-border: rgba(26,26,22,0.08);
+  --badge-bg: #1a1a16;
+  --badge-text: #f8f6f1;
+  --toggle-icon: '🌙';
+}
+[data-theme="dark"] {
+  --bg: #0e0e0c;
+  --bg2: #161614;
+  --bg3: #1e1e1b;
+  --bg4: #252521;
+  --text: #f5f2eb;
+  --text2: #d4d0c8;
+  --text3: #9a9a8e;
+  --text4: #6b6b5e;
+  --gold: #c9a84c;
+  --gold-light: #e4c47a;
+  --gold-bg: #1a1508;
+  --border: rgba(201,168,76,0.18);
+  --border2: rgba(245,242,235,0.08);
+  --shadow: rgba(0,0,0,0.3);
+  --shadow-lg: rgba(0,0,0,0.5);
+  --nav-bg: rgba(14,14,12,0.94);
+  --card-bg: #161614;
+  --card-border: rgba(201,168,76,0.12);
+  --badge-bg: #c9a84c;
+  --badge-text: #0e0e0c;
+  --toggle-icon: '☀️';
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+img { display: block; }
+a { color: inherit; }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 64px;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px);
+  padding: 14px 64px;
+  border-bottom: 1px solid var(--border2);
+  box-shadow: 0 2px 20px var(--shadow);
+}
+.nav-logo img {
+  height: 44px; width: auto; object-fit: contain;
+  transition: filter 0.3s;
+}
+[data-theme="dark"] .nav-logo img { filter: brightness(1.2); }
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+.nav-links {
+  display: flex; gap: 36px; list-style: none; align-items: center;
+}
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text3);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.theme-toggle {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { background: var(--gold-bg); border-color: var(--gold); }
+
+.nav-cta {
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 22px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--gold); color: white; transform: translateY(-1px); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column; justify-content: space-between;
+  width: 24px; height: 16px;
+  cursor: pointer; background: none; border: none;
+  padding: 0;
+}
+.hamburger span {
+  display: block; width: 100%; height: 1.5px;
+  background: var(--text);
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg2);
+  z-index: 999;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 40px;
+  opacity: 0; pointer-events: none;
+  transform: translateX(100%);
+  transition: all 0.4s cubic-bezier(0.77,0,0.175,1);
+}
+.mobile-menu.open {
+  opacity: 1; pointer-events: all;
+  transform: translateX(0);
+}
+.mobile-menu a {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 400;
+  color: var(--text); text-decoration: none;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu .mobile-cta {
+  background: var(--gold); color: white;
+  padding: 16px 48px; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border-radius: 2px; margin-top: 8px;
+}
+
+/* ===== HERO - NUEVO ESTILO CON FONDO Y OVERLAY ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url('http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.30-PM-2.jpeg') no-repeat center center/cover;
+  padding-top: 84px;
+  isolation: isolate;
+}
+/* Overlay oscuro para mejorar contraste del texto */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6); /* Overlay negro semi-transparente */
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  padding: 40px 24px;
+  color: white;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--gold-light);
+  padding: 6px 14px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  border-radius: 2px; margin-bottom: 28px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-badge::before { content: '✦'; font-size: 9px; }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 5.5vw, 76px);
+  font-weight: 700; line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: white;
+  margin-bottom: 24px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.hero-subtitle {
+  font-size: 15px; line-height: 1.8;
+  color: rgba(255,255,255,0.85);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: white;
+  color: #1a1a16;
+  padding: 15px 32px;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px;
+  transition: all 0.3s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--gold); color: white; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.btn-outline {
+  border: 1.5px solid rgba(255,255,255,0.5);
+  color: white;
+  padding: 14px 28px;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none; border-radius: 2px;
+  transition: all 0.3s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); background: rgba(0,0,0,0.3); }
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.trust-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.trust-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.trust-sep { width: 1px; height: 40px; background: rgba(255,255,255,0.2); }
+
+/* ===== SECTION BASE ===== */
+.section { padding: 100px 64px; }
+.section-sm { padding: 70px 64px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+.tag::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--gold); }
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -0.02em; color: var(--text);
+}
+.section-heading em { font-style: italic; color: var(--gold); }
+.section-body {
+  font-size: 15px; line-height: 1.8;
+  color: var(--text3); max-width: 520px;
+}
+.divider { width: 48px; height: 2px; background: var(--gold); margin: 20px 0; }
+
+/* ===== SERVICES ===== */
+.services { background: var(--bg2); }
+.services-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: end; margin-bottom: 60px;
+}
+.services-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border2); }
+.service-card {
+  background: var(--bg2); padding: 44px 32px;
+  position: relative; overflow: hidden;
+  transition: background 0.35s;
+  cursor: default;
+}
+.service-card:hover { background: var(--gold-bg); }
+.service-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.service-card:hover::after { transform: scaleX(1); }
+.service-icon-wrap {
+  width: 48px; height: 48px;
+  background: var(--gold-bg); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  transition: background 0.3s;
+}
+.service-card:hover .service-icon-wrap { background: var(--gold); }
+.service-icon-wrap svg { width: 20px; height: 20px; fill: var(--gold); transition: fill 0.3s; }
+.service-card:hover .service-icon-wrap svg { fill: white; }
+.service-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600;
+  margin-bottom: 10px; line-height: 1.3;
+  color: var(--text);
+}
+.service-text { font-size: 12px; line-height: 1.8; color: var(--text3); }
+
+/* ===== VIDEO SECTION ===== */
+.video-section { background: var(--bg3); }
+.video-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 48px;
+}
+.video-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+.video-card {
+  position: relative; border-radius: 4px; overflow: hidden;
+  background: var(--bg4);
+  box-shadow: 0 4px 24px var(--shadow);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px var(--shadow-lg); }
+.video-card video {
+  width: 100%; display: block;
+  max-height: 280px; object-fit: cover;
+  background: #000;
+}
+.video-label {
+  padding: 14px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.video-label span { font-size: 12px; font-weight: 600; color: var(--text2); }
+.video-pill {
+  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--gold-bg); color: var(--gold);
+  border: 1px solid var(--border);
+  padding: 3px 8px; border-radius: 2px; font-weight: 700;
+}
+
+/* ===== GALLERY - 3x3 en escritorio, 2x2 en móvil ===== */
+.gallery-section { background: var(--bg); padding: 0 0 100px; }
+.gallery-header { padding: 100px 64px 48px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 0 64px;
+}
+.g-item { overflow: hidden; position: relative; cursor: zoom-in; aspect-ratio: 1 / 1; }
+.g-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.g-item:hover img { transform: scale(1.06); }
+.g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 20px;
+}
+.g-item:hover .g-overlay { opacity: 1; }
+.g-label { font-size: 11px; color: white; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+
+/* ===== COURSES (ECOMMERCE) ===== */
+.courses-section { background: var(--bg); }
+.courses-hero {
+  background: var(--text);
+  margin: 0 0 60px;
+  padding: 72px 64px;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 40px; align-items: center;
+}
+.courses-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px,4vw,52px);
+  font-weight: 700; line-height: 1.1;
+  color: #f5f2eb;
+}
+.courses-hero-title em { color: var(--gold-light); font-style: italic; }
+.courses-hero-sub {
+  font-size: 14px; line-height: 1.8;
+  color: rgba(245,242,235,0.65);
+  max-width: 460px; margin-top: 16px;
+}
+.courses-hero-right { text-align: right; }
+.courses-hero-count {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px; font-weight: 700;
+  color: var(--gold-light); line-height: 1;
+}
+.courses-hero-count-label {
+  font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(245,242,235,0.5);
+  margin-top: 4px;
+}
+
+/* Filter tabs */
+.courses-filters {
+  display: flex; gap: 8px; padding: 0 64px;
+  margin-bottom: 36px; flex-wrap: wrap;
+}
+.filter-btn {
+  background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--text3); padding: 8px 20px;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; border-radius: 100px;
+  transition: all 0.25s;
+  font-family: 'DM Sans', sans-serif;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--text); color: var(--bg);
+  border-color: var(--text);
+}
+.filter-btn.active-gold { background: var(--gold); color: white; border-color: var(--gold); }
+
+/* Course cards grid */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 0 64px 100px;
+}
+.course-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px; overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px var(--shadow-lg);
+  border-color: var(--gold);
+}
+.course-card.featured {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.course-featured-ribbon {
+  position: absolute; top: 16px; right: -8px;
+  background: var(--gold); color: white;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 16px 4px 12px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+  z-index: 2;
+}
+.course-thumb {
+  width: 100%; height: 198px; overflow: hidden;
+  position: relative; flex-shrink: 0;
+}
+.course-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s;
+}
+.course-card:hover .course-thumb img { transform: scale(1.05); }
+.course-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--badge-bg); color: var(--badge-text);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 2px;
+}
+.course-body {
+  padding: 24px 24px 20px; flex: 1;
+  display: flex; flex-direction: column;
+}
+.course-cat {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.course-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px; font-weight: 700;
+  line-height: 1.25; color: var(--text);
+  margin-bottom: 10px;
+}
+.course-desc {
+  font-size: 12px; line-height: 1.75;
+  color: var(--text3); flex: 1; margin-bottom: 18px;
+}
+.course-meta-row {
+  display: flex; gap: 16px; margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.meta-chip {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--text4); font-weight: 500;
+}
+.meta-chip svg { width: 13px; height: 13px; fill: var(--gold); flex-shrink: 0; }
+.course-stars {
+  display: flex; align-items: center; gap: 4px;
+  margin-bottom: 18px;
+}
+.stars { color: #f59e0b; font-size: 12px; letter-spacing: 1px; }
+.stars-count { font-size: 11px; color: var(--text4); }
+.course-footer {
+  border-top: 1px solid var(--border2);
+  padding-top: 18px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.btn-wa {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  background: #25d366; color: white;
+  padding: 13px 18px;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+.btn-wa:hover {
+  background: #20bc5c;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37,211,102,0.35);
+}
+.btn-wa svg { width: 17px; height: 17px; fill: white; flex-shrink: 0; }
+.btn-wa-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(37,211,102,0.4);
+  color: #20bc5c;
+  padding: 10px 18px;
+  font-size: 11px; font-weight: 600;
+  text-decoration: none; border-radius: 3px;
+  transition: all 0.3s;
+}
+.btn-wa-secondary:hover { background: rgba(37,211,102,0.08); }
+.btn-wa-secondary svg { width: 14px; height: 14px; fill: #25d366; }
+
+/* Course urgency */
+.urgency-bar {
+  background: linear-gradient(90deg, #fff7ed, #fef3c7);
+  border: 1px solid #f59e0b;
+  padding: 8px 14px;
+  display: flex; align-items: center; gap: 8px;
+  border-radius: 3px; margin-bottom: 10px;
+}
+[data-theme="dark"] .urgency-bar {
+  background: rgba(245,158,11,0.1);
+}
+.urgency-bar span { font-size: 11px; color: #92400e; font-weight: 600; }
+[data-theme="dark"] .urgency-bar span { color: #fbbf24; }
+.urgency-bar .fire { font-size: 14px; }
+
+/* ===== SOCIAL PROOF ===== */
+.proof-section {
+  background: var(--gold);
+  padding: 64px;
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px;
+}
+.proof-item {
+  padding: 0 40px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.25);
+}
+.proof-item:last-child { border-right: none; }
+.proof-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; font-weight: 700;
+  color: white; line-height: 1;
+}
+.proof-label {
+  font-size: 11px; color: rgba(255,255,255,0.75);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-top: 8px; font-weight: 500;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { background: var(--bg2); }
+.testimonials-header { text-align: center; margin-bottom: 56px; }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+.testi-card {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  padding: 32px;
+  border-radius: 4px;
+  transition: box-shadow 0.3s;
+}
+.testi-card:hover { box-shadow: 0 8px 32px var(--shadow); }
+.testi-quote {
+  font-size: 28px; color: var(--gold);
+  line-height: 1; margin-bottom: 16px;
+  font-family: 'Playfair Display', serif;
+}
+.testi-text {
+  font-size: 13px; line-height: 1.8;
+  color: var(--text2); margin-bottom: 24px;
+  font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gold-bg);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700; color: var(--gold);
+}
+.testi-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.testi-role { font-size: 11px; color: var(--text4); }
+.testi-stars { color: #f59e0b; font-size: 11px; margin-top: 2px; }
+
+/* ===== ABOUT ===== */
+.about-section {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 560px;
+  background: var(--bg);
+}
+.about-visual {
+  position: relative; overflow: hidden; min-height: 500px;
+}
+.about-visual img { width: 100%; height: 100%; object-fit: cover; }
+.about-visual-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 60%, var(--bg) 100%);
+}
+[data-theme="dark"] .about-visual-shade {
+  background: linear-gradient(to right, transparent 55%, var(--bg) 100%);
+}
+.about-content {
+  padding: 80px 64px 80px 52px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.about-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-style: italic; font-weight: 400;
+  line-height: 1.55; color: var(--text2);
+  border-left: 3px solid var(--gold);
+  padding-left: 24px; margin-bottom: 32px;
+}
+.about-text { font-size: 14px; line-height: 1.85; color: var(--text3); margin-bottom: 36px; }
+.checklist { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.check-item { display: flex; gap: 12px; align-items: flex-start; }
+.check-icon { color: var(--gold); font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+.check-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  background: var(--text);
+  padding: 100px 64px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-bg-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 240px; font-weight: 700;
+  color: rgba(255,255,255,0.03);
+  pointer-events: none; white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+.cta-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-tag {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 20px;
+}
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700; line-height: 1.1;
+  color: #f5f2eb; margin-bottom: 20px;
+}
+.cta-title em { color: var(--gold-light); font-style: italic; }
+.cta-sub {
+  font-size: 15px; line-height: 1.8;
+  color: rgba(245,242,235,0.6); margin-bottom: 48px;
+}
+.cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-wa-xl {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #25d366; color: white;
+  padding: 17px 44px;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border-radius: 3px;
+  transition: all 0.3s;
+}
+.btn-wa-xl:hover {
+  background: #20bc5c;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 44px rgba(37,211,102,0.4);
+}
+.btn-wa-xl svg { width: 22px; height: 22px; fill: white; }
+.btn-light-outline {
+  border: 1.5px solid rgba(245,242,235,0.25);
+  color: rgba(245,242,235,0.7);
+  padding: 16px 32px;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none; border-radius: 3px;
+  transition: all 0.3s;
+}
+.btn-light-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+/* ===== FLOATING WA ===== */
+.wa-float {
+  position: fixed; bottom: 32px; right: 32px; z-index: 500;
+  width: 58px; height: 58px;
+  background: #25d366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+  animation: waPop 2.5s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+.wa-float:hover { transform: scale(1.1); }
+.wa-float svg { width: 28px; height: 28px; fill: white; }
+@keyframes waPop {
+  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.3); }
+  60% { box-shadow: 0 4px 20px rgba(37,211,102,0.45), 0 0 0 16px rgba(37,211,102,0); }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border2);
+  padding: 64px 64px 36px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand img { height: 40px; margin-bottom: 16px; }
+.footer-brand p { font-size: 13px; line-height: 1.8; color: var(--text3); max-width: 280px; }
+.footer-col h4 {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text); margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a {
+  font-size: 13px; color: var(--text3);
+  text-decoration: none; transition: color 0.3s;
+}
+.footer-col ul a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid var(--border2);
+  padding-top: 28px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.footer-copy { font-size: 12px; color: var(--text4); }
+.footer-wa {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--text3);
+  text-decoration: none; transition: color 0.3s;
+  font-weight: 500;
+}
+.footer-wa:hover { color: #25d366; }
+.footer-wa svg { width: 15px; height: 15px; fill: #25d366; }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  nav, nav.scrolled { padding-left: 32px; padding-right: 32px; }
+  .section, .section-sm { padding-left: 32px; padding-right: 32px; }
+  .courses-hero { padding: 56px 32px; }
+  .courses-filters, .courses-grid { padding-left: 32px; padding-right: 32px; }
+  .courses-grid { grid-template-columns: repeat(2,1fr); }
+  .gallery-header { padding: 80px 32px 36px; }
+  .gallery-grid { padding: 0 32px; }
+  .proof-section { padding: 48px 32px; }
+  footer { padding: 48px 32px 28px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .hero-content { padding: 40px 24px; }
+  .hero-trust { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .trust-sep { display: none; }
+  .services-header { grid-template-columns: 1fr; gap: 24px; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .about-section { grid-template-columns: 1fr; }
+  .about-visual { min-height: 320px; }
+  .about-visual-shade { background: linear-gradient(to top, var(--bg) 0%, transparent 50%); }
+  .about-content { padding: 48px 32px; }
+  .proof-section { grid-template-columns: repeat(2,1fr); }
+  .proof-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding: 24px; }
+  .proof-item:nth-child(3), .proof-item:nth-child(4) { border-bottom: none; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .video-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero { min-height: 90vh; }
+  .hero-content { padding: 88px 24px 48px; }
+  .hero-trust { flex-wrap: wrap; gap: 20px; }
+  .section, .section-sm { padding: 60px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .courses-hero { padding: 48px 24px; grid-template-columns: 1fr; }
+  .courses-hero-right { text-align: left; display: none; }
+  .courses-filters, .courses-grid { padding-left: 24px; padding-right: 24px; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .proof-section { padding: 48px 24px; }
+  .cta-section { padding: 72px 24px; }
+  .gallery-header { padding: 60px 24px 28px; }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 24px;
+    gap: 3px;
+  }
+  footer { padding: 48px 24px 24px; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.30-PM-3.jpeg" alt="Estudio Ibáñez"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <span class="nav-logo-text" style="display:none">Estudio Ibáñez</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" title="Cambiar tema">🌙</button>
+    <a href="https://wa.me/541158222764" class="nav-cta" target="_blank">Contactar</a>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicios" class="mobile-link">Servicios</a>
+  <a href="#galeria" class="mobile-link">Galería</a>
+  <a href="#cursos" class="mobile-link">Cursos</a>
+  <a href="#nosotros" class="mobile-link">Nosotros</a>
+  <a href="https://wa.me/541158222764" class="mobile-cta" target="_blank">Contactar por WhatsApp</a>
+</div>
+
+<!-- HERO NUEVO: SOLO FONDO CON OVERLAY -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">Estudio Ibáñez — Buenos Aires</span>
+    <h1 class="hero-title">
+      Renders que<br>
+      <em>impactan,</em><br>
+      proyectos que<br>
+      se venden
+    </h1>
+    <p class="hero-subtitle">
+      Visualizaciones 3D arquitectónicas y cursos de formación para profesionales que quieren destacar en un mercado competitivo.
+    </p>
+    <div class="hero-actions">
+      <a href="#cursos" class="btn-primary">Ver Cursos</a>
+      <a href="https://wa.me/541158222764?text=Hola!%20Me%20gustaría%20ver%20un%20presupuesto" class="btn-outline" target="_blank">Solicitar Render</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <span class="trust-num">200+</span>
+        <span class="trust-label">Proyectos</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-num">8+</span>
+        <span class="trust-label">Años</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-num">98%</span>
+        <span class="trust-label">Satisfacción</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-num">4K</span>
+        <span class="trust-label">Resolución</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="servicios">
+  <div class="services-header">
+    <div>
+      <div class="tag reveal">Servicios</div>
+      <h2 class="section-heading reveal d1">
+        Cada proyecto,<br>una <em>experiencia</em><br>visual única
+      </h2>
+      <div class="divider reveal d2"></div>
+    </div>
+    <p class="section-body reveal d2">
+      Abordamos cada proyecto de manera personalizada, adaptándonos al lenguaje arquitectónico de cada propuesta. Más allá de la imagen, buscamos transmitir identidad y generar impacto visual que comunica y vende.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      <h3 class="service-name">Renders Exteriores</h3>
+      <p class="service-text">Fachadas, entornos urbanos y paisajismo con iluminación natural y atmosférica de alta precisión técnica.</p>
+    </div>
+    <div class="service-card reveal d1">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>
+      </div>
+      <h3 class="service-name">Renders Interiores</h3>
+      <p class="service-text">Materiales, texturas, iluminación y atmósferas que transmiten la esencia de cada espacio interior.</p>
+    </div>
+    <div class="service-card reveal d2">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-1 14H5c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v10c0 .55-.45 1-1 1z"/></svg>
+      </div>
+      <h3 class="service-name">Visualizaciones 3D</h3>
+      <p class="service-text">Imágenes fotorrealistas para ventas, concursos y presentaciones profesionales que destacan.</p>
+    </div>
+    <div class="service-card reveal d3">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      </div>
+      <h3 class="service-name">Recorridos Virtuales</h3>
+      <p class="service-text">Experiencias inmersivas 3D que permiten comprender espacios y escalas en etapas tempranas del proyecto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="section video-section" id="videos">
+  <div class="video-header">
+    <div>
+      <div class="tag reveal">Demos</div>
+      <h2 class="section-heading reveal d1">Nuestro trabajo <em>en movimiento</em></h2>
+    </div>
+    <a href="https://wa.me/541158222764?text=Hola!%20Vi%20los%20videos%20y%20quiero%20cotizar%20un%20proyecto" class="btn-primary reveal" target="_blank" style="align-self:flex-end">Cotizar proyecto</a>
+  </div>
+  <div class="video-grid">
+    <div class="video-card reveal">
+      <video controls preload="metadata" poster="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.29-PM-3.jpeg">
+        <source src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Video-2026-03-25-at-8.17.30-PM.mp4" type="video/mp4">
+      </video>
+      <div class="video-label">
+        <span>Recorrido Virtual — Residencial</span>
+        <span class="video-pill">HD</span>
+      </div>
+    </div>
+    <div class="video-card reveal d1">
+      <video controls preload="metadata" poster="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.29-PM-2.jpeg">
+        <source src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Video-2026-03-25-at-8.17.29-PM.mp4" type="video/mp4">
+      </video>
+      <div class="video-label">
+        <span>Visualización 3D — Comercial</span>
+        <span class="video-pill">4K</span>
+      </div>
+    </div>
+    <div class="video-card reveal d2">
+      <video controls preload="metadata" poster="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.28-PM-4.jpeg">
+        <source src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Video-2026-03-25-at-8.17.27-PM-1.mp4" type="video/mp4">
+      </video>
+      <div class="video-label">
+        <span>Render Exterior — Fachada</span>
+        <span class="video-pill">HD</span>
+      </div>
+    </div>
+    <div class="video-card reveal d3">
+      <video controls preload="metadata" poster="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.28-PM-3.jpeg">
+        <source src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Video-2026-03-25-at-8.17.27-PM-1.mp4" type="video/mp4">
+      </video>
+      <div class="video-label">
+        <span>Animación Arquitectónica</span>
+        <span class="video-pill">4K</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY - NUEVA: 3x3 en escritorio, 2x2 en móvil -->
+<div class="gallery-section" id="galeria">
+  <div class="gallery-header">
+    <div class="tag reveal">Galería</div>
+    <h2 class="section-heading reveal d1">Portfolio de <em>proyectos</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <!-- 9 imágenes para formar 3x3 -->
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.30-PM.jpeg" alt="Proyecto 1" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Exterior Residencial</span></div>
+    </div>
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.29-PM-3.jpeg" alt="Proyecto 2" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Interior Living</span></div>
+    </div>
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.29-PM-2.jpeg" alt="Proyecto 3" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Visualización 3D</span></div>
+    </div>
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.29-PM-1.jpeg" alt="Proyecto 4" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Proyecto Comercial</span></div>
+    </div>
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.29-PM.jpeg" alt="Proyecto 5" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Render Nocturno</span></div>
+    </div>
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.28-PM-4.jpeg" alt="Proyecto 6" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Paisajismo</span></div>
+    </div>
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.28-PM-3.jpeg" alt="Proyecto 7" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Edificio Moderno</span></div>
+    </div>
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.28-PM-2.jpeg" alt="Proyecto 8" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Diseño Interior</span></div>
+    </div>
+    <div class="g-item">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.28-PM-1.jpeg" alt="Proyecto 9" loading="lazy">
+      <div class="g-overlay"><span class="g-label">Sala de Estar</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF BAR -->
+<div class="proof-section">
+  <div class="proof-item">
+    <div class="proof-num">200+</div>
+    <div class="proof-label">Proyectos entregados</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">150+</div>
+    <div class="proof-label">Alumnos formados</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">8+</div>
+    <div class="proof-label">Años de experiencia</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">4.9★</div>
+    <div class="proof-label">Valoración promedio</div>
+  </div>
+</div>
+
+<!-- COURSES SECTION -->
+<div id="cursos">
+  <div class="courses-hero">
+    <div>
+      <h2 class="courses-hero-title">Cursos de <em>Arquitectura</em><br>& Renders Profesionales</h2>
+      <p class="courses-hero-sub">Aprende las técnicas que usamos en proyectos reales. Clases en vivo, videos y seguimiento personalizado. Cupos limitados cada cohorte.</p>
+    </div>
+    <div class="courses-hero-right">
+      <div class="courses-hero-count">6</div>
+      <div class="courses-hero-count-label">Cursos disponibles</div>
+    </div>
+  </div>
+
+  <div class="courses-filters">
+    <button class="filter-btn active" onclick="filterCourses('todos', this)">Todos</button>
+    <button class="filter-btn" onclick="filterCourses('inicial', this)">Nivel Inicial</button>
+    <button class="filter-btn" onclick="filterCourses('avanzado', this)">Avanzado</button>
+    <button class="filter-btn" onclick="filterCourses('especializacion', this)">Especialización</button>
+    <button class="filter-btn" onclick="filterCourses('mentoring', this)">Mentoring</button>
+  </div>
+
+  <div class="courses-grid">
+    <!-- Course 1 -->
+    <div class="course-card featured reveal" data-cat="inicial">
+      <div class="course-featured-ribbon">⭐ Más popular</div>
+      <div class="course-thumb">
+        <img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.26-PM.jpeg" alt="Curso Introducción" loading="lazy">
+        <span class="course-badge">Nuevo</span>
+      </div>
+      <div class="course-body">
+        <div class="course-cat">Nivel Inicial</div>
+        <h3 class="course-title">Introducción al Render Arquitectónico</h3>
+        <p class="course-desc">Desde cero hasta tu primer render profesional. Herramientas, iluminación básica, composición y flujo de trabajo para arquitectos.</p>
+        <div class="course-stars"><span class="stars">★★★★★</span><span class="stars-count">5.0 (48 reseñas)</span></div>
+        <div class="course-meta-row"><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>8 semanas</span><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>Videos + Live</span><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Cupos limitados</span></div>
+        <div class="urgency-bar"><span class="fire">🔥</span><span>¡Últimos lugares disponibles en esta cohorte!</span></div>
+        <div class="course-footer"><a href="https://wa.me/541158222764?text=Hola!%20Me%20interesa%20el%20curso%20Introducción%20al%20Render%20Arquitectónico.%20Quiero%20más%20info." class="btn-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Inscribirme ahora</a><a href="https://wa.me/541158222764?text=Hola!%20Tengo%20una%20consulta%20sobre%20el%20curso%20de%20Introducción%20al%20Render" class="btn-wa-secondary" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar antes</a></div>
+      </div>
+    </div>
+    <!-- Course 2 -->
+    <div class="course-card reveal d1" data-cat="avanzado"><div class="course-thumb"><img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.29-PM-1.jpeg" alt="Render Avanzado" loading="lazy"><span class="course-badge">Destacado</span></div><div class="course-body"><div class="course-cat">Nivel Avanzado</div><h3 class="course-title">Render Fotorrealista Profesional</h3><p class="course-desc">Técnicas avanzadas de iluminación, materiales PBR, composición y post-producción para estudios de arquitectura.</p><div class="course-stars"><span class="stars">★★★★★</span><span class="stars-count">4.9 (36 reseñas)</span></div><div class="course-meta-row"><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>12 semanas</span><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>Videos + Live</span></div><div class="course-footer"><a href="https://wa.me/541158222764?text=Hola!%20Me%20interesa%20el%20curso%20de%20Render%20Fotorrealista%20Profesional.%20¿Pueden%20darme%20información?" class="btn-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Quiero inscribirme</a><a href="https://wa.me/541158222764?text=Consulta%20sobre%20Render%20Fotorrealista%20Profesional" class="btn-wa-secondary" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Más información</a></div></div></div>
+    <!-- Course 3 -->
+    <div class="course-card reveal d2" data-cat="especializacion"><div class="course-thumb"><img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.28-PM.jpeg" alt="Recorridos Virtuales" loading="lazy"></div><div class="course-body"><div class="course-cat">Especialización</div><h3 class="course-title">Recorridos Virtuales Interactivos</h3><p class="course-desc">Crea experiencias 3D inmersivas para presentación de proyectos. Tecnología de punta aplicada a la arquitectura moderna.</p><div class="course-stars"><span class="stars">★★★★★</span><span class="stars-count">4.8 (22 reseñas)</span></div><div class="course-meta-row"><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>10 semanas</span><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>Videos + Live</span></div><div class="course-footer"><a href="https://wa.me/541158222764?text=Hola!%20Me%20interesa%20el%20curso%20de%20Recorridos%20Virtuales%20Interactivos" class="btn-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Inscribirme</a><a href="https://wa.me/541158222764?text=Consulta%20sobre%20Recorridos%20Virtuales" class="btn-wa-secondary" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a></div></div></div>
+    <!-- Course 4 -->
+    <div class="course-card reveal" data-cat="avanzado"><div class="course-thumb"><img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.27-PM-1.jpeg" alt="Ventas Inmobiliarias" loading="lazy"></div><div class="course-body"><div class="course-cat">Negocios & Diseño</div><h3 class="course-title">Visualización para Ventas Inmobiliarias</h3><p class="course-desc">Renders orientados a resultados comerciales. Aprende a crear contenido visual que convence, impacta y cierra ventas reales.</p><div class="course-stars"><span class="stars">★★★★★</span><span class="stars-count">4.9 (29 reseñas)</span></div><div class="course-meta-row"><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>6 semanas</span><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>Intensivo</span></div><div class="course-footer"><a href="https://wa.me/541158222764?text=Hola!%20Me%20interesa%20el%20curso%20de%20Visualización%20para%20Ventas%20Inmobiliarias" class="btn-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Inscribirme</a><a href="https://wa.me/541158222764?text=Consulta%20sobre%20Ventas%20Inmobiliarias" class="btn-wa-secondary" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Más info</a></div></div></div>
+    <!-- Course 5 -->
+    <div class="course-card reveal d1" data-cat="especializacion"><div class="course-thumb"><img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.27-PM.jpeg" alt="Composición" loading="lazy"></div><div class="course-body"><div class="course-cat">Diseño</div><h3 class="course-title">Composición y Estética Arquitectónica</h3><p class="course-desc">El ojo del arquitecto: composición, paleta de materiales, teoría del color y lenguaje arquitectónico aplicado al render.</p><div class="course-stars"><span class="stars">★★★★★</span><span class="stars-count">4.8 (18 reseñas)</span></div><div class="course-meta-row"><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>8 semanas</span><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>Videos + Live</span></div><div class="course-footer"><a href="https://wa.me/541158222764?text=Hola!%20Me%20interesa%20el%20curso%20de%20Composición%20y%20Estética%20Arquitectónica" class="btn-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Inscribirme</a><a href="https://wa.me/541158222764?text=Consulta%20sobre%20Composición%20y%20Estética" class="btn-wa-secondary" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a></div></div></div>
+    <!-- Course 6 -->
+    <div class="course-card reveal d2" data-cat="mentoring" style="border-color: var(--gold);"><div class="course-thumb"><img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.26-PM.jpeg" alt="Mentoring" loading="lazy"><span class="course-badge" style="background: var(--gold); color: white;">Premium</span></div><div class="course-body"><div class="course-cat" style="color: var(--gold);">Mentorship Personal</div><h3 class="course-title">Mentoring 1 a 1 con Ibáñez</h3><p class="course-desc">Sesiones personalizadas con el arquitecto. Revisión de tu portfolio, proyectos reales y plan de carrera diseñado para vos.</p><div class="course-stars"><span class="stars">★★★★★</span><span class="stars-count">5.0 (12 reseñas)</span></div><div class="course-meta-row"><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>Flexible</span><span class="meta-chip"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Solo 3 cupos/mes</span></div><div class="urgency-bar"><span class="fire">⚡</span><span>Exclusivo — Solo 3 lugares disponibles este mes</span></div><div class="course-footer"><a href="https://wa.me/541158222764?text=Hola!%20Me%20interesa%20el%20Mentoring%201%20a%201%20con%20Ibáñez.%20¿Hay%20lugar%20disponible?" class="btn-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Reservar mi lugar</a><a href="https://wa.me/541158222764?text=Consulta%20sobre%20Mentoring%201%20a%201" class="btn-wa-secondary" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Más información</a></div></div></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="testimonials-header">
+    <div class="tag reveal" style="justify-content: center;">Testimonios</div>
+    <h2 class="section-heading reveal d1" style="text-align:center">Lo que dicen nuestros <em>alumnos</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal"><div class="testi-quote">"</div><p class="testi-text">El curso de render fotorrealista cambió completamente cómo presento mis proyectos. Mis clientes ahora entienden el diseño desde el primer momento.</p><div class="testi-author"><div class="testi-avatar">M</div><div><div class="testi-name">Martina García</div><div class="testi-role">Arquitecta — Buenos Aires</div><div class="testi-stars">★★★★★</div></div></div></div>
+    <div class="testi-card reveal d1"><div class="testi-quote">"</div><p class="testi-text">Gracias al mentoring 1 a 1 armé un portfolio profesional en 3 meses. Ibáñez se involucra de verdad en tu progreso. Totalmente recomendable.</p><div class="testi-author"><div class="testi-avatar">L</div><div><div class="testi-name">Lucas Fernández</div><div class="testi-role">Diseñador de Interiores — Córdoba</div><div class="testi-stars">★★★★★</div></div></div></div>
+    <div class="testi-card reveal d2"><div class="testi-quote">"</div><p class="testi-text">Los recorridos virtuales que aprendí a hacer en el curso me ayudaron a ganar un concurso de arquitectura. La calidad de los contenidos es excepcional.</p><div class="testi-author"><div class="testi-avatar">V</div><div><div class="testi-name">Valentina López</div><div class="testi-role">Arquitecta — Mendoza</div><div class="testi-stars">★★★★★</div></div></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-section" id="nosotros">
+  <div class="about-visual"><img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.29-PM.jpeg" alt="Estudio Ibáñez" loading="lazy"><div class="about-visual-shade"></div></div>
+  <div class="about-content"><div class="tag reveal">Nosotros</div><h2 class="section-heading reveal d1" style="margin-bottom:24px">Más que renders,<br><em>experiencias</em> visuales</h2><blockquote class="about-quote reveal d2">"Nuestro propósito es elevar el valor de cada proyecto y destacar tu trabajo en un mercado competitivo."</blockquote><p class="about-text reveal d3">En Estudio Ibáñez abordamos cada proyecto de manera personalizada, adaptándonos al lenguaje arquitectónico de cada propuesta, ya sea contemporánea, clásica, minimalista o comercial. Alto estándar de calidad y atención al detalle en cada entrega.</p><div class="checklist reveal"><div class="check-item"><span class="check-icon">✦</span><span class="check-text">Atención personalizada en cada proyecto y curso</span></div><div class="check-item"><span class="check-icon">✦</span><span class="check-text">Alto estándar técnico y estético garantizado</span></div><div class="check-item"><span class="check-icon">✦</span><span class="check-text">Flujo de trabajo transparente y colaborativo</span></div><div class="check-item"><span class="check-icon">✦</span><span class="check-text">Dominio de estilos: contemporáneo, clásico, minimalista</span></div></div><a href="https://wa.me/541158222764?text=Hola!%20Quiero%20conocer%20más%20sobre%20Estudio%20Ibáñez" class="btn-primary reveal" target="_blank" style="align-self:flex-start">Hablemos de tu proyecto</a></div>
+</div>
+
+<!-- CTA FINAL -->
+<section class="cta-section"><div class="cta-bg-text">IBÁÑEZ</div><div class="cta-content"><p class="cta-tag reveal">¿Listo para empezar?</p><h2 class="cta-title reveal d1">Tenés un proyecto.<br><em>Lo hacemos</em> realidad.</h2><p class="cta-sub reveal d2">Escribinos directamente por WhatsApp. Te respondemos a la brevedad con toda la información que necesitás sobre cursos, renders y visualizaciones.</p><div class="cta-actions reveal d3"><a href="https://wa.me/541158222764?text=Hola!%20Quiero%20información%20sobre%20los%20cursos%20y%20servicios%20de%20Estudio%20Ibáñez" class="btn-wa-xl" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Escribirnos por WhatsApp</a><a href="#cursos" class="btn-light-outline">Ver todos los cursos</a></div></div></section>
+
+<!-- FOOTER -->
+<footer><div class="footer-top"><div class="footer-brand"><img src="http://arqfra-ai.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-25-at-8.17.30-PM-3.jpeg" alt="Estudio Ibáñez" onerror="this.style.display='none'"><p>Renders arquitectónicos, visualizaciones 3D y formación profesional para arquitectos y diseñadores. Buenos Aires, Argentina.</p></div><div class="footer-col"><h4>Servicios</h4><ul><li><a href="#servicios">Renders Exteriores</a></li><li><a href="#servicios">Renders Interiores</a></li><li><a href="#servicios">Visualizaciones 3D</a></li><li><a href="#servicios">Recorridos Virtuales</a></li></ul></div><div class="footer-col"><h4>Cursos</h4><ul><li><a href="#cursos">Nivel Inicial</a></li><li><a href="#cursos">Render Profesional</a></li><li><a href="#cursos">Ventas Inmobiliarias</a></li><li><a href="#cursos">Mentoring 1 a 1</a></li></ul></div><div class="footer-col"><h4>Contacto</h4><ul><li><a href="https://wa.me/541158222764" target="_blank">WhatsApp</a></li><li><a href="#galeria">Ver Portfolio</a></li><li><a href="#videos">Ver Videos</a></li><li><a href="#nosotros">Sobre Nosotros</a></li></ul></div></div><div class="footer-bottom"><span class="footer-copy">© 2025 Estudio Ibáñez — Buenos Aires, Argentina</span><a href="https://wa.me/541158222764" class="footer-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>+54 9 11 5822-2764</a></div></footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/541158222764?text=Hola!%20Vi%20la%20web%20de%20Estudio%20Ibáñez%20y%20quiero%20información" class="wa-float" target="_blank" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script>
+// === THEME TOGGLE ===
+const html = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+let isDark = false;
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
+});
+
+// === HAMBURGER MENU ===
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-link, .mobile-cta').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// === NAV SCROLL ===
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// === COURSE FILTER ===
+function filterCourses(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.course-card').forEach(card => {
+    if (cat === 'todos' || card.dataset.cat === cat) {
+      card.style.display = 'flex';
+      setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 10);
+    } else {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(12px)';
+      setTimeout(() => { card.style.display = 'none'; }, 300);
+    }
+  });
+}
+
+// === SCROLL REVEAL ===
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
